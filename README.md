@@ -4,13 +4,13 @@
 
 ## Overview
 
-This project assesses the reporting readiness of Iowa retail sales and retail use business registration records. In a simulated stakeholder scenario, a reporting team needs dependable information for operational reporting, business-level analysis, industry classification and geographic reporting. My objective was to identify where the data could support those activities and where additional verification was needed.
+This project assesses the reporting readiness of Iowa retail sales and retail use business registration records. In a simulated stakeholder scenario, a reporting team needs dependable information for operational reporting, business-level analysis, industry classification, and geographic reporting. My objective was to identify where the data could support those activities and where additional verification was needed.
 
 The analysis uses a preserved November 29, 2026 snapshot of the public **Retail Sales and Retail Use Business Registrations** dataset, containing **381,470 registration records and 18 original fields**. It is a focused case study derived from my broader Business Registration Intelligence Dashboard project.
 
 ## Approach
 
-I began with a data audit and manual cleaning review, preserving the original source and retaining every registration record. Eight validation flags assessed permit identifier repetition, consolidated identifier availability, status and cancellation date consistency, industry classification, county geography, registration county availability, state/region code format and date chronology.
+I began with a data audit and manual cleaning review, preserving the original source and retaining every registration record. Eight validation flags assessed permit identifier repetition, consolidated identifier availability, status and cancellation date consistency, industry classification, county geography, registration county availability, state/region code format, and date chronology.
 
 I developed an Excel executive dashboard with supporting KPI and exception analyses. I then imported the original CSV into MySQL and ran independent queries to reconcile record counts, missing values, geographic classifications, repeated identifiers and date exceptions. The SQL results matched the corresponding Excel findings.
 
@@ -32,7 +32,7 @@ The major limitations affect how confidently the data can support business-level
 - Confirm identifier definitions and investigate repeated permit groups before making business-level reporting or deduplication decisions.
 - Validate county codes against authoritative geographic mappings; recover missing county names only when supported by those mappings.
 - Investigate gaps in industry classification and establish a documented review process.
-- Introduce recurring validation checks and an exception log to monitor status consistency, cancellation dates and snapshot-date exceptions across future data refreshes.
+- Introduce recurring validation checks and an exception log to monitor status consistency, cancellation dates, and snapshot-date exceptions across future data refreshes.
 
 ## Responsible use of AI
 
@@ -42,11 +42,11 @@ I used AI assistance to support SQL query drafting, quality assurance and docume
 
 | File | Description |
 | --- | --- |
-| [Executive case study](Business_Registration_Data_Quality_Executive_Case_Study.pdf) | Three-page report covering the business context, findings, recommendations and validation approach. |
+| [Executive case study](Business_Registration_Data_Quality_Executive_Case_Study.pdf) | Three-page report covering the business context, findings, recommendations, and validation approach. |
 | [Excel executive dashboard](Business_Registration_Data_Quality_and_Reporting_Readiness.xlsx) | Executive dashboard, KPI analysis and exception analysis. |
 | [SQL validation queries](Business_Registration_Data_Quality_Validation.sql) | MySQL queries used to reconcile the analytical findings. |
 
-**Tools:** Microsoft Excel, MySQL Community Server 8.4 and MySQL Workbench.
+**Tools:** Microsoft Excel, MySQL Community Server 8.4, and MySQL Workbench.
 
 The SQL script contains analytical queries, not the database setup or import commands. To reproduce the analysis, use the same November 29, 2026 source snapshot, create the business_registration_case_study schema and registration_records table with the original 18 fields stored as text, import the CSV without modifying its values, and execute the validation script. The live dataset may have changed since the preserved snapshot. Source records and database credentials are not included in this portfolio package.
 
@@ -54,6 +54,6 @@ The SQL script contains analytical queries, not the database setup or import com
 
 State of Iowa, Tax Research Bureau: [Retail Sales and Retail Use Business Registrations](https://catalog.data.gov/dataset/retail-sales-and-retail-use-business-registrations).
 
-This is an independent portfolio case study using public data and a simulated stakeholder scenario. It does not represent work performed on behalf of Accenture, the State of Iowa or another client. Recommendations are proposed, not implemented, and no operational improvements are claimed.
+This is an independent portfolio case study using public data and a simulated stakeholder scenario. It does not represent work performed on behalf of the State of Iowa or another client. Recommendations are proposed, not implemented, and no operational improvements are claimed.
 
-2026 Dede Folly Djindo. Original analysis, documentation and presentation.
+2026 Dede Folly Djindo. Original analysis, documentation, and presentation.
